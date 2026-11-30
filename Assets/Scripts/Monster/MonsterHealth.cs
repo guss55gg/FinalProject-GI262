@@ -14,9 +14,15 @@ public class MonsterHealth : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+
         if (currentHealth <= 0)
         {
+            Debug.Log("True");
             Die();
+        }
+        else
+        {
+            Debug.Log("false");
         }
     }
 
@@ -27,6 +33,8 @@ public class MonsterHealth : MonoBehaviour
             return;
 
         isDead = true;
+
+        Debug.Log(isDead);
 
         ItemsDrop drop = FindAnyObjectByType<ItemsDrop>();
 

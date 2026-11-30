@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -6,7 +5,7 @@ public class WeaponHitbox : MonoBehaviour
 {
     [SerializeField] private int damage = 10;
 
-    private HashSet<MonsterHealth> hitTargets = new HashSet<MonsterHealth>();
+    private HashSet<EnemyChase> hitTargets = new HashSet<EnemyChase>();
 
     private Collider hitboxCollider;
 
@@ -18,17 +17,15 @@ public class WeaponHitbox : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        MonsterHealth monster =
-            other.GetComponentInParent<MonsterHealth>();
+        EnemyChase enemy = other.GetComponentInParent<EnemyChase>();
 
-        if (monster == null || hitTargets.Contains(monster))
+        if (enemy == null || hitTargets.Contains(enemy))
             return;
 
-        hitTargets.Add(monster);
+        hitTargets.Add(enemy);
+        enemy.TakeDamage(damage);
 
-        monster.TakeDamage(damage);
-
-        Debug.Log("Hit Monster! Damage: " + damage);
+        Debug.Log("Hit Enemy! Damage: " + damage);
     }
 
     public void EnableHitbox()
