@@ -399,7 +399,7 @@ GameObject:
   - component: {fileID: -1206292301654160809}
   - component: {fileID: 7657427667854506214}
   - component: {fileID: 636019166437957353}
-  - component: {fileID: -7903589290169615998}
+  - component: {fileID: -7708618564058439836}
   m_Layer: 3
   m_Name: TurtleShellPBR
   m_TagString: Untagged
@@ -519,12 +519,12 @@ MonoBehaviour:
   healthText: {fileID: 7220502236207511603}
   detectRange: 3
   stopDistance: 1.5
-  moveSpeed: 1.5
+  moveSpeed: 5
   turnSpeed: 360
   attackDamage: 3
   attackCooldown: 3
---- !u!65 &-7903589290169615998
-BoxCollider:
+--- !u!136 &-7708618564058439836
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -541,9 +541,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0.46, z: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.39349198, z: 0}
 --- !u!1 &2166178734393347680
 GameObject:
   m_ObjectHideFlags: 0
